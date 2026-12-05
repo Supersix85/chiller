@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diagnosi chiller</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f7fd0"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>DCK Field Assistant</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1630"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#fff;--fg:#1c1c1a;--mut:#5f5e5a;--card:#f4f3ef;--ln:#d3d1c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b19;--fg:#ecebe6;--mut:#a8a69e;--card:#262624;--ln:#44443f}}
@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px;max-width:720px;margin-inline:auto}
 h1{font-size:19px;margin:0 0 8px}h2{font-size:15px;margin:16px 0 6px}
 .row{display:flex;gap:8px;margin:6px 0}.row>*{flex:1}
-button,select,input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px;min-width:0}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px;min-width:0}
 button[aria-pressed="true"]{background:#2f7fd0;color:#fff;border-color:#2f7fd0}button.h[aria-pressed="true"]{background:#d9482f;border-color:#d9482f}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 label{font-size:12px;color:var(--mut);display:block}label input{width:100%;box-sizing:border-box;margin-top:2px;font-size:16px}
@@ -22,35 +22,56 @@ label{font-size:12px;color:var(--mut);display:block}label input{width:100%;box-s
 .f b{display:block}.f span{display:block;margin-top:3px}.f em{font-style:normal;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--ln);padding:5px;text-align:left}
 .pn{display:none;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;margin:10px 0}.pn label{margin:6px 0}
+summary{cursor:pointer;padding:4px 0}
+.v{display:none}.v.on{display:block}
+body.home{background:#0a1630;color:#e8ecf5}body.home button{background:#10244a;color:#fff;border-color:#1d3a73}body.home .f{background:#10244a;color:#e8ecf5}body.home .f em{color:#aab6d3}
+.hero{text-align:center;padding:22px 0 8px}.hero h1{font-size:44px;letter-spacing:8px;margin:4px 0 2px;background:linear-gradient(90deg,#4aa3ff,#ff5a4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#aab6d3;margin:4px 0 0;font-size:13px;line-height:1.5}
+body.home .mb{display:block;width:100%;text-align:left;border-radius:14px;padding:16px 16px 16px 22px;margin:12px 0;font-size:20px;font-weight:700}
+.mb small{display:block;font-weight:400;color:#aab6d3;font-size:13px;margin-top:3px}
+body.home .m1{box-shadow:inset 7px 0 0 #2f7fd0}body.home .m2{box-shadow:inset 7px 0 0 #8a5ad8}body.home .m3{box-shadow:inset 7px 0 0 #e24b4a}
+button:disabled{opacity:.45}
+#hd b{display:block;font-size:17px}#hd small{font-size:13px;color:var(--mut)}#hd{margin:6px 0}
+input.calc{border:2px dashed #e0a000;background:rgba(224,160,0,.12)}.cl{color:#e0a000;font-weight:600}
 .tab{display:none}.tab.on{display:block}
 </style></head><body>
-<h1>Diagnosi rapida chiller Daikin</h1>
+<section id="Vh" class="v on"><div class="hero"><svg viewBox="0 0 120 120" width="124" height="124" role="img" aria-label="Logo DCK"><circle cx="60" cy="60" r="54" fill="#0d2147"/><path d="M60 6A54 54 0 0 0 60 114" fill="none" stroke="#2f7fd0" stroke-width="7"/><path d="M60 6A54 54 0 0 1 60 114" fill="none" stroke="#e24b4a" stroke-width="7"/><text x="60" y="70" text-anchor="middle" font-size="31" font-weight="800" fill="#fff" font-family="system-ui,sans-serif" letter-spacing="1">DCK</text><g stroke="#6fb4ff" stroke-width="2.2" stroke-linecap="round"><path d="M33 84v14M26 87l14 8M26 95l14-8"/></g><path d="M87 98c-7-4-8-11-3-17 1 4 4 5 6 3 1 4 5 8 3 13-1 2-3 2-6 1z" fill="#ff6a4d"/></svg><h1>DCK</h1><p>Diagnosis, Commissioning, Knowledge<br>Field Assistant for Daikin Chillers</p></div>
+<div class="bn"></div>
+<button class="mb m1" data-v="dx">Diagnosis<small>Analisi dei parametri e archivio letture</small></button>
+<button class="mb m2" data-v="cm">Commissioning<small>Guida agli avviamenti</small></button>
+<button class="mb m3" data-v="kn">Knowledge<small>L’esperienza del campo, che cresce con l’uso</small></button>
+<p class="k" style="text-align:center;margin-top:22px;color:#8fa0c4">DCK Field Assistant · v9</p></section>
+<section id="Vx" class="v"><div class="row" style="align-items:center"><button class="hm" style="flex:0 0 auto">🏠 Home</button><h1 style="margin:0">Diagnosis</h1></div><div class="bn"></div><div id="hd"></div>
 <div class="row"><button id="bC" aria-pressed="true">❄ Raffreddamento</button><button id="bH" class="h" aria-pressed="false">🔥 Riscaldamento</button></div>
 <div class="row"><select id="ref"><option>R32</option><option>R410A</option><option>R454C</option></select><button id="ex">Esempio</button><button id="rs">Azzera</button></div>
 <div class="row"><button id="tD" aria-pressed="true">Diagnosi</button><button id="tA" aria-pressed="false">Archivio</button><button id="tG" aria-pressed="false">Guida</button></div>
 <div id="D" class="tab on">
 <div class="g" id="fm"></div>
+<div class="g" style="margin-top:8px"><label>Temp. tubo liquido °C <span class="cl" id="xlL"></span><input id="xl" class="calc" readonly></label><label>Sottoraffreddamento K <span class="cl" id="xsL"></span><input id="xs" class="calc" readonly></label></div>
+<label style="margin-top:8px">Note:<textarea id="note" rows="5" style="width:100%;box-sizing:border-box;margin-top:2px;font-size:16px"></textarea></label>
 <p class="k">Pressioni in kPa come sull’HMI (relative). Compila almeno OAT, Evap Prs, Cond Prs, Suction e Discharge: i campi lasciati vuoti (Sat, SSH, DSH, rapporto, approach) vengono calcolati. LWT = temperatura acqua in uscita, facoltativa ma serve per l’approach lato acqua.</p>
-<div class="row"><button id="sb">💾 Salva</button><button id="pb">📄 Esporta PDF</button></div><p class="k" id="exn"></p>
+<div class="row"><button id="sb">💾 Salva</button><button id="pb" disabled>📄 Esporta PDF</button></div><p class="k" id="exn"></p>
 <div id="sp" class="pn"><b>Salva rilevazione</b>
 <label>Data<input id="sDate" type="date"></label><label>Ora<input id="sTime" type="time"></label>
-<label>Cliente<input id="sCli"></label><label>Indirizzo<input id="sAddr"></label>
+<label>Cliente<input id="sCli" list="cl" autocomplete="off"></label><datalist id="cl"></datalist><label>Indirizzo<input id="sAddr"></label>
 <label>Modello macchina<input id="sMod"></label><label>Matricola<input id="sSer"></label>
 <label>Refrigerante<select id="sRef" style="width:100%"><option>R32</option><option>R410A</option><option>R454C</option></select></label>
-<div class="row"><button id="sOk">Salva</button><button id="sPdf">Esporta PDF</button><button id="sNo">Annulla</button></div></div>
+<div class="row"><button id="sOk">Salva</button><button id="sNo">Annulla</button></div></div>
 <div id="res"></div></div>
 <div id="A" class="tab"><input id="aq" placeholder="Cerca cliente, indirizzo, modello, matricola" style="width:100%;box-sizing:border-box;margin:6px 0"><div id="al"></div>
 <div class="row"><button id="aEx">Esporta backup</button><button id="aImB">Importa backup</button></div><input id="aIm" type="file" accept=".json,application/json" hidden>
-<p class="k">I salvataggi restano solo su questo telefono, nel browser. Se cancelli i dati di Chrome si perdono: esporta ogni tanto un backup. Il file contiene i dati dei clienti, trattalo con cura.</p></div>
+<p class="k" id="bk"></p><p class="k" id="ps"></p><p class="k">I dati stanno solo su questo telefono. Se cancelli i dati di Chrome o disinstalli l’app si perdono: esporta un backup (puoi salvarlo su Drive dal menu di condivisione) e importalo sul nuovo telefono. Il file contiene i dati dei clienti, trattalo con cura.</p></div>
 <div id="G" class="tab"></div>
-<p class="k" style="text-align:center;margin-top:18px">App v4 · salvataggio, archivio e PDF</p>
+</section>
+<section id="Vc" class="v"><div class="row" style="align-items:center"><button class="hm" style="flex:0 0 auto">🏠 Home</button><h1 style="margin:0">Commissioning</h1></div><p style="text-align:center;margin-top:70px;font-size:20px">Work in progress...</p></section>
+<section id="Vk" class="v"><div class="row" style="align-items:center"><button class="hm" style="flex:0 0 auto">🏠 Home</button><h1 style="margin:0">Knowledge</h1></div><p style="text-align:center;margin-top:70px;font-size:20px">Work in progress...</p></section>
 <script>
 // Soglie indicative, modificabili. Non sono limiti Daikin: verifica su OM/IOM.
 const L={sLo:3,sHi:12,dLo:10,dHi:45,td:{R32:100,R410A:100,R454C:95},prW:4.5,prA:6,eH:{h:12,c:8},cH:{h:6,c:12},ex:90};
 // Antoine ln(P_ass,kPa)=A-B/T(K), stima ±2%. R454C: glide, nessuna correlazione.
 const K={R32:[15.539,2418.4],R410A:[15.492,2411.1],R454C:null};
-const F=[['oat','OAT aria esterna °C'],['lwt','LWT acqua uscita °C (opz.)'],['ewt','EWT acqua entrata °C (opz.)'],['cap','Capacity %'],['eprs','Evap Prs kPa'],['cprs','Cond Prs kPa'],['esat','Evap Sat Tmp °C'],['csat','Cond Sat Tmp °C'],['suc','Suction Tmp °C'],['dis','Discharge Tmp °C'],['ssh','SSH K'],['dsh','DSH K'],['pr','Pressure Ratio'],['eapp','Evap Approach K'],['capp','Cond Approach K'],['exv','EXV Position %'],['fan','Fans Speed %']];
-const GL=[['Capacity','Capacità richiesta: % di frequenza del compressore inverter.'],['Evap/Cond Prs','Pressioni lato bassa e alta (relative).'],['Evap/Cond Sat Tmp','Temperature di saturazione ricavate dalle pressioni.'],['Suction Tmp','Temperatura gas in aspirazione.'],['Discharge Tmp','Temperatura gas in mandata: stress termico.'],['SSH','Suction − Evap Sat: quanto è secco il gas; l’EXV lo insegue.'],['DSH','Discharge − Cond Sat: surriscaldamento in mandata.'],['Pressure Ratio','Cond Prs / Evap Prs (assolute).'],['Evap Approach','Raffr.: LWT − Evap Sat. Risc.: OAT − Evap Sat.'],['Cond Approach','Raffr.: Cond Sat − OAT. Risc.: Cond Sat − LWT.'],['EXV Position','Apertura valvola di espansione elettronica.'],['Fans Speed','Velocità ventilatori inverter.'],['Approach','Definizioni tipiche: confermale sull’OM.'],['ΔT acqua','Differenza tra EWT e LWT (in riscaldamento LWT − EWT): indica la portata d’acqua.'],['R454C','Miscela con glide: niente controllo pressione/saturazione automatico, inserisci tu le Sat.']];
+const F=[['oat','OAT aria esterna °C'],['lwt','LWT acqua uscita °C (opz.)'],['ewt','EWT acqua entrata °C (opz.)'],['cap','Capacity %'],['eprs','Evap Prs kPa'],['cprs','Cond Prs kPa'],['esat','Evap Sat Tmp °C'],['csat','Cond Sat Tmp °C'],['suc','Suction Tmp °C'],['dis','Discharge Tmp °C'],['liq','Temp. liquido MISURATA °C (opz.)'],['ssh','SSH K'],['dsh','DSH K'],['pr','Pressure Ratio'],['eapp','Evap Approach K'],['capp','Cond Approach K'],['exv','EXV Position %'],['fan','Fans Speed %']];
+const GL=[['Capacity','Capacità richiesta: % di frequenza del compressore inverter.'],['Evap/Cond Prs','Pressioni lato bassa e alta (relative).'],['Evap/Cond Sat Tmp','Temperature di saturazione ricavate dalle pressioni.'],['Suction Tmp','Temperatura gas in aspirazione.'],['Discharge Tmp','Temperatura gas in mandata: stress termico.'],['SSH','Suction − Evap Sat: quanto è secco il gas; l’EXV lo insegue.'],['DSH','Discharge − Cond Sat: surriscaldamento in mandata.'],['Pressure Ratio','Cond Prs / Evap Prs (assolute).'],['Evap Approach','Raffr.: LWT − Evap Sat. Risc.: OAT − Evap Sat.'],['Cond Approach','Raffr.: Cond Sat − OAT. Risc.: Cond Sat − LWT.'],['EXV Position','Apertura valvola di espansione elettronica.'],['Fans Speed','Velocità ventilatori inverter.'],['Approach','Definizioni tipiche: confermale sull’OM.'],['ΔT acqua','Differenza tra EWT e LWT (in riscaldamento LWT − EWT): indica la portata d’acqua.'],['Sottoraffreddamento','Cond Sat − temperatura del liquido (misurata a valle del condensatore, prima dell’EXV). Con R454C usa la temperatura di bolla. Se non inserisci la misura, l’app mostra una STIMA (caselle con bordo tratteggiato) ricavata da Cond Sat e temperatura aria/acqua: è indicativa, non una misura, e nel PDF è indicata come stimata.'],['R454C','Miscela con glide: niente controllo pressione/saturazione automatico, inserisci tu le Sat.']];
 let mode='c';const $=i=>document.getElementById(i);
 $('fm').innerHTML=F.map(f=>`<label>${f[1]}<input id="${f[0]}" inputmode="decimal" autocomplete="off"></label>`).join('');
 $('G').innerHTML='<h2>Parametri</h2><table>'+GL.map(g=>`<tr><th>${g[0]}</th><td>${g[1]}</td></tr>`).join('')+'</table>';
@@ -60,19 +81,11 @@ function run(){
 const h=mode==='h',rf=$('ref').value,k=K[rf],o=[];
 const add=(l,t,w,c)=>o.push([l,t,w,c]);
 const sp=p=>k&&n(p)?k[1]/(k[0]-Math.log(p+101.325))-273.15:NaN;
-const oat=v('oat'),lwt=v('lwt'),ewt=v('ewt'),exv=v('exv'),fan=v('fan'),cap=v('cap'),ep=v('eprs'),cp=v('cprs'),suc=v('suc'),dis=v('dis');
+const oat=v('oat'),lwt=v('lwt'),ewt=v('ewt'),liq=v('liq'),exv=v('exv'),fan=v('fan'),cap=v('cap'),ep=v('eprs'),cp=v('cprs'),suc=v('suc'),dis=v('dis');
 let es=v('esat'),cs=v('csat');const eP=sp(ep),cP=sp(cp);
-if(n(es)&&n(eP)&&Math.abs(es-eP)>1.5)add(2,'Evap Sat non coerente con Evap Prs','Per '+rf+' la pressione corrisponde a circa '+r1(eP)+' °C, non a '+es+' °C.','Refrigerante selezionato (e impostato sull’unità), trasduttore di bassa pressione, valore trascritto.');
-if(n(cs)&&n(cP)&&Math.abs(cs-cP)>1.5)add(2,'Cond Sat non coerente con Cond Prs','Per '+rf+' la pressione corrisponde a circa '+r1(cP)+' °C, non a '+cs+' °C.','Refrigerante selezionato, trasduttore di alta pressione, valore trascritto.');
 const E=n(es)?es:eP,C=n(cs)?cs:cP;
 const sC=suc-E,dC=dis-C,pC=(cp+101.325)/(ep+101.325),eaC=h?oat-E:lwt-E,caC=h?C-lwt:C-oat;
-const chk=(nm,a,b,t,f)=>{if(n(a)&&n(b)&&Math.abs(a-b)>t)add(2,nm+' non coerente','Inserito '+a+', ma dalle altre letture risulta '+r1(b)+'.',f)};
-chk('SSH',v('ssh'),sC,2,'Letture fatte in momenti diversi, sonda aspirazione, trasduttore bassa.');
-chk('DSH',v('dsh'),dC,2.5,'Letture fatte in momenti diversi, sonda mandata, trasduttore alta.');
-chk('Pressure Ratio',v('pr'),pC,0.25,'Pressioni inserite relative o assolute, trasduttori.');
-chk('Evap Approach',v('eapp'),eaC,1.5,h?'OAT inserita, sonda aria esterna, Evap Sat.':'LWT inserita, sonda acqua, Evap Sat.');
-chk('Cond Approach',v('capp'),caC,1.5,h?'LWT inserita, sonda acqua, Cond Sat.':'OAT inserita, sonda aria esterna, Cond Sat.');
-const S=n(v('ssh'))?v('ssh'):sC,Dh=n(v('dsh'))?v('dsh'):dC,P=n(v('pr'))?v('pr'):pC,EA=n(v('eapp'))?v('eapp'):eaC,CA=n(v('capp'))?v('capp'):caC;
+const S=n(sC)?sC:v('ssh'),Dh=n(dC)?dC:v('dsh'),P=n(pC)?pC:v('pr'),EA=n(eaC)?eaC:v('eapp'),CA=n(caC)?caC:v('capp');
 if(n(S)){
 if(S<L.sLo)add(2,'SSH troppo basso ('+r1(S)+' K)','Il gas arriva quasi saturo al compressore: rischio ritorno di liquido.','Sonda aspirazione e trasduttore bassa, EXV aperta troppo o bloccata aperta, carico/portata troppo bassi.');
 else if(S>L.sHi){
@@ -94,36 +107,75 @@ if(n(exv)&&exv>L.ex)add(1,'EXV quasi tutta aperta','Valvola al limite di portata
 if(n(exv)&&exv<5&&n(cap)&&cap>20)add(1,'EXV quasi chiusa con compressore in carico','Portata minima al carico richiesto.','SSH, sonda aspirazione, EXV.');
 const dw=h?lwt-ewt:ewt-lwt;
 if(n(dw)){if(dw<-0.5)add(2,'ΔT acqua al contrario ('+r1(dw)+' K)','In '+(h?'riscaldamento la mandata dovrebbe essere più calda dell’ingresso.':'raffreddamento la mandata dovrebbe essere più fredda dell’ingresso.'),'Modalità selezionata, sonde EWT/LWT scambiate, senso di flusso, valori trascritti.');else if(dw>7)add(1,'ΔT acqua alto ('+r1(dw)+' K)','Poca acqua per la potenza scambiata.','Portata (pompa, velocità, valvole), filtro a Y intasato, aria nel circuito.');else if(dw<2&&n(cap)&&cap>50)add(1,'ΔT acqua basso con carico alto','Portata elevata o sonde poco affidabili.','Portata effettiva, taratura sonde EWT/LWT, valore trascritto.')}
+const sc=C-liq,le=liqEst(Object.fromEntries(F.map(f=>[f[0],$(f[0]).value])),mode,rf);
+$('xl').value=le?r1(le.tl):'';$('xs').value=le?r1(le.sc):'';$('xlL').textContent=$('xsL').textContent=le?(le.src=='misurata'?'(da misura)':'(stima)'):'';
+if(n(sc)){if(sc<2)add(1,'Sottoraffreddamento basso ('+r1(sc)+' K)','Il liquido esce dal condensatore quasi saturo: possibile poca carica o poco liquido a monte dell’EXV.','Carica (cerca perdite), SSH ed EXV, ricevitore, sonda o pinza sulla linea liquido.');else if(sc>12)add(1,'Sottoraffreddamento alto ('+r1(sc)+' K)','Troppo liquido accumulato nel condensatore: troppa carica o restrizione a valle.','Eccesso di carica, filtro/ostruzione sulla linea liquido, EXV poco aperta.')}
 const need=!(n(oat)&&n(ep)&&n(cp)&&n(suc)&&n(dis));
 if(!n(E)||!n(C))add(0,'Sat non calcolabile'+(rf==='R454C'?' (R454C, glide)':''),'Inserisci Evap/Cond Sat Tmp per calcolare SSH, DSH e approach.','');
 const mx=o.reduce((a,x)=>Math.max(a,x[0]),0);
 const hd=need?['in','Inserisci i dati minimi (OAT, pressioni, Suction, Discharge)']:mx>=2?['w2','Anomalia: ci sono valori incoerenti o fuori norma']:mx==1?['w1','Da verificare: alcuni valori meritano attenzione']:['ok','Nessuna incoerenza rilevata con le soglie indicative'];
-const der=[['Evap Sat',E,'°C'],['Cond Sat',C,'°C'],['SSH',sC,'K'],['DSH',dC,'K'],['Rapporto',pC,''],['Evap Approach',eaC,'K'],['Cond Approach',caC,'K'],['ΔT acqua',dw,'K']].map(d=>`<tr><td>${d[0]}</td><td>${n(d[1])?r1(d[1])+' '+d[2]:'—'}</td></tr>`).join('');
+const der=[['Evap Sat',E,'°C'],['Cond Sat',C,'°C'],['SSH',sC,'K'],['DSH',dC,'K'],['Rapporto',pC,''],['Evap Approach',eaC,'K'],['Cond Approach',caC,'K'],['ΔT acqua',dw,'K'],['Temp. tubo liquido '+(le&&le.src=='misurata'?'(misurata)':'(stima)'),le?le.tl:NaN,'°C'],['Sottoraffreddamento '+(le&&le.src=='misurata'?'(misurato)':'(stima)'),le?le.sc:NaN,'K']].map(d=>`<tr><td>${d[0]}</td><td>${n(d[1])?r1(d[1])+' '+d[2]:'—'}</td></tr>`).join('');
 $('res').innerHTML=`<div class="st ${hd[0]}">${hd[1]}</div>`+o.sort((a,b)=>b[0]-a[0]).map(x=>`<div class="f l${x[0]}"><b>${x[1]}</b><span>${x[2]}</span>${x[3]?`<span><em>Controlla:</em> ${x[3]}</span>`:''}</div>`).join('')+`<h2>Valori calcolati</h2><table>${der}</table>`;
-try{localStorage.setItem('dc2',JSON.stringify({mode,rf,d:F.map(f=>$(f[0]).value)}))}catch(e){}}
+}
 function setM(m){mode=m;$('bC').setAttribute('aria-pressed',m=='c');$('bH').setAttribute('aria-pressed',m=='h');run()}
 function tab(x){['D','G','A'].forEach(i=>{$(i).classList.toggle('on',i==x);$('t'+i).setAttribute('aria-pressed',i==x)});if(x=='A')arch()}
 $('bC').onclick=()=>setM('c');$('bH').onclick=()=>setM('h');$('ref').onchange=run;$('tD').onclick=()=>tab('D');$('tG').onclick=()=>tab('G');$('tA').onclick=()=>tab('A');
 document.querySelectorAll('#fm input').forEach(i=>i.oninput=run);
-$('rs').onclick=()=>{F.forEach(f=>$(f[0]).value='');run()};
-const BI=()=>{F.forEach(f=>$(f[0]).value='');setM('h');$('ref').value='R32';$('exn').textContent='Esempio predefinito (archivio vuoto)';const x={oat:12.8,lwt:36,cap:50,exv:40,fan:75,eprs:797,cprs:2316.4,esat:3.1,csat:39,suc:12,dis:64.8,ssh:8.1,dsh:26.3,pr:2.64,eapp:9.7,capp:3};for(const i in x)$(i).value=x[i];run()};
-const AK='dcArch',ld=()=>{try{return JSON.parse(localStorage.getItem(AK))||[]}catch(e){return[]}},sv=a=>{try{localStorage.setItem(AK,JSON.stringify(a));return true}catch(e){return false}};
-const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let last=0;
-function load(r){F.forEach(f=>$(f[0]).value=(r.d&&r.d[f[0]])||'');$('ref').value=r.rf;setM(r.mode)}
-$('ex').onclick=()=>{const a=ld();if(!a.length){BI();return}let r;do{r=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&r.id===last);last=r.id;load(r);$('exn').textContent='Esempio dall’archivio: '+(r.mod||'modello n.d.')+' · '+r.date+' '+r.time};
-$('sb').onclick=$('pb').onclick=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');$('sDate').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());$('sTime').value=p(d.getHours())+':'+p(d.getMinutes());$('sRef').value=$('ref').value;$('sp').style.display='block';$('sp').scrollIntoView()};
+$('rs').onclick=()=>{F.forEach(f=>$(f[0]).value='');$('note').value='';run()};
+const BI=()=>{F.forEach(f=>$(f[0]).value='');$('note').value='';setM('h');$('ref').value='R32';$('exn').textContent='Esempio predefinito (archivio vuoto)';const x={oat:12.8,lwt:36,cap:50,exv:40,fan:75,eprs:797,cprs:2316.4,esat:3.1,csat:39,suc:12,dis:64.8,ssh:8.1,dsh:26.3,pr:2.64,eapp:9.7,capp:3};for(const i in x)$(i).value=x[i];run()};
+const DK='dcDB',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let last='';
+function addR(db,o){const nm=(o.cli||'').trim()||'Senza nome';let c=db.clients.find(x=>x.name.toLowerCase()===nm.toLowerCase());if(!c){c={id:uid(),name:nm,addr:o.addr||''};db.clients.push(c)}db.readings.push({id:String(o.id||uid()),cid:c.id,date:o.date,time:o.time,mod:o.mod,ser:o.ser,rf:o.rf,mode:o.mode,d:o.d,note:o.note||'',esito:o.esito||'',est:o.est})}
+let DB;try{DB=JSON.parse(localStorage.getItem(DK));if(!DB||!DB.clients)throw 0}catch(e){DB={v:2,clients:[],readings:[]};try{(JSON.parse(localStorage.getItem('dcArch'))||[]).forEach(o=>addR(DB,o))}catch(e2){}}
+const store=c=>{if(!c)DB.dirty=true;try{localStorage.setItem(DK,JSON.stringify(DB));return true}catch(e){return false}},persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};
+persist();store(1);
+const nv=x=>{const t=parseFloat(String(x==null?'':x).replace(',','.'));return isNaN(t)?NaN:t};
+function satP(p,rf){const k=K[rf];return k&&!isNaN(p)?k[1]/(k[0]-Math.log(p+101.325))-273.15:NaN}
+function liqEst(d,mode,rf){d=d||{};let C=nv(d.csat);if(isNaN(C))C=satP(nv(d.cprs),rf);if(isNaN(C))return null;const li=nv(d.liq);if(!isNaN(li))return{tl:li,sc:C-li,src:'misurata'};const sk=mode=='h'?nv(d.lwt):nv(d.oat);let sc=4;if(!isNaN(sk))sc=Math.min(8,Math.max(2,.6*(C-sk)));return{tl:C-sc,sc,src:'stima'}}
+const EL=r=>{const e=r.est||liqEst(r.d,r.mode,r.rf);if(!e)return[];const t=e.src=='misurata'?'(da misura)':'(STIMATO, non misurato)';return[[0,'Temp. tubo liquido '+t+': '+e.tl.toFixed(1)+' °C'],[0,'Sottoraffreddamento '+t+': '+e.sc.toFixed(1)+' K']]};
+let ctx=null;
+function setCtx(c){ctx=c;$('pb').disabled=!c;$('hd').innerHTML=c?`<b>${esc(c.name)}</b><small>${esc(c.mod||'—')} · matr. ${esc(c.ser||'—')}</small>`:''}
+function load(r){F.forEach(f=>$(f[0]).value=(r.d&&r.d[f[0]])||'');$('note').value=r.note||'';$('ref').value=r.rf;setM(r.mode)}
+$('ex').onclick=()=>{setCtx(null);const a=DB.readings;if(!a.length){BI();return}let r;do{r=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&r.id===last);last=r.id;load(r);$('exn').textContent='Esempio dall’archivio: '+(r.mod||'modello n.d.')+' · '+r.date+' '+r.time};
+$('sb').onclick=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');$('sDate').value=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());$('sTime').value=p(d.getHours())+':'+p(d.getMinutes());$('sRef').value=$('ref').value;if(ctx){$('sCli').value=ctx.name;$('sAddr').value=ctx.addr||'';$('sMod').value=ctx.mod||'';$('sSer').value=ctx.ser||''}$('cl').innerHTML=DB.clients.map(c=>`<option value="${esc(c.name)}">`).join('');$('sp').style.display='block';$('sp').scrollIntoView()};
+$('sCli').oninput=()=>{const c=DB.clients.find(x=>x.name.toLowerCase()===$('sCli').value.trim().toLowerCase());if(!c)return;if(!$('sAddr').value)$('sAddr').value=c.addr;const l=DB.readings.filter(r=>r.cid===c.id).pop();if(l){if(!$('sMod').value)$('sMod').value=l.mod||'';if(!$('sSer').value)$('sSer').value=l.ser||''}};
 $('sNo').onclick=()=>$('sp').style.display='none';
-const mkRec=()=>({id:Date.now(),date:$('sDate').value,time:$('sTime').value,cli:$('sCli').value.trim(),addr:$('sAddr').value.trim(),mod:$('sMod').value.trim(),ser:$('sSer').value.trim(),rf:$('sRef').value,mode,d:Object.fromEntries(F.map(f=>[f[0],$(f[0]).value])),esito:document.querySelector('#res .st').textContent});
-$('sOk').onclick=()=>{const rc=mkRec(),a=ld();a.push(rc);if(sv(a)){$('sp').style.display='none';['sCli','sAddr','sMod','sSer'].forEach(i=>$(i).value='');alert('Rilevazione salvata in archivio')}else alert('Salvataggio non riuscito: memoria del browser non disponibile.')};
-function arch(){const q=$('aq').value.toLowerCase(),a=ld().filter(r=>(r.cli+r.addr+r.mod+r.ser).toLowerCase().includes(q)).sort((x,y)=>y.id-x.id);$('al').innerHTML=a.length?a.map(r=>`<div class="f l0"><b>${esc(r.date)} ${esc(r.time)} · ${esc(r.cli)||'—'}</b><span>${esc(r.addr)}</span><span>${esc(r.mod)} · matr. ${esc(r.ser)}</span><span>${esc(r.rf)} · ${r.mode=='h'?'Riscaldamento':'Raffreddamento'}</span><span><em>${esc(r.esito)}</em></span><div class="row"><button data-a="r" data-i="${r.id}">Richiama</button><button data-a="p" data-i="${r.id}">PDF</button><button data-a="d" data-i="${r.id}">Elimina</button></div></div>`).join(''):'<p class="k">Nessun salvataggio.</p>'}
+const panelRec=()=>({date:$('sDate').value,time:$('sTime').value,cli:$('sCli').value.trim(),addr:$('sAddr').value.trim(),mod:$('sMod').value.trim(),ser:$('sSer').value.trim(),rf:$('sRef').value,mode,d:Object.fromEntries(F.map(f=>[f[0],$(f[0]).value])),note:$('note').value,esito:document.querySelector('#res .st').textContent,est:liqEst(Object.fromEntries(F.map(f=>[f[0],$(f[0]).value])),mode,$('sRef').value)});
+$('sOk').onclick=()=>{const rc=panelRec();addR(DB,rc);const c=DB.clients.find(x=>x.id===DB.readings[DB.readings.length-1].cid);if(rc.addr)c.addr=rc.addr;if(store()){persist();setCtx({cid:c.id,name:c.name,addr:c.addr,mod:rc.mod,ser:rc.ser,stamp:{date:rc.date,time:rc.time}});$('sp').style.display='none';['sCli','sAddr','sMod','sSer'].forEach(i=>$(i).value='');alert('Lettura salvata per '+c.name)}else alert('Salvataggio non riuscito: memoria del browser non disponibile.')};
+$('note').oninput=run;
+const rl=r=>`<div class="f l0" style="background:var(--bg)"><b>${esc(r.date)} ${esc(r.time)}</b><span>${esc(r.mod)} · matr. ${esc(r.ser)}</span><span>${esc(r.rf)} · ${r.mode=='h'?'Riscaldamento':'Raffreddamento'}</span><span><em>${esc(r.esito)}</em></span>${r.note?`<span>${esc(r.note).slice(0,80)}</span>`:''}<div class="row"><button data-a="r" data-i="${r.id}">Richiama</button><button data-a="p" data-i="${r.id}">PDF</button><button data-a="d" data-i="${r.id}">Elimina</button></div></div>`;
+function arch(){const q=$('aq').value.toLowerCase(),ds=c=>DB.readings.filter(r=>r.cid===c.id),op=new Set([...$('al').querySelectorAll('details[open]')].map(x=>x.dataset.c));
+const cs=DB.clients.filter(c=>(c.name+c.addr+ds(c).map(r=>r.mod+r.ser).join(' ')).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+$('al').innerHTML=cs.length?cs.map(c=>{const rs=ds(c).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));return `<details class="f l0" data-c="${c.id}" ${op.has(c.id)?'open':''}><summary><b style="display:inline">${esc(c.name)}</b> · ${rs.length} letture</summary><span>${esc(c.addr)}</span>${rs.map(rl).join('')}<div class="row"><button data-a="e" data-i="${c.id}">Modifica cliente</button><button data-a="x" data-i="${c.id}">Elimina cliente</button></div></details>`}).join(''):'<p class="k">Nessun cliente in archivio.</p>';
+$('bk').textContent=!DB.readings.length?'':(DB.lastBackup&&Date.now()-DB.lastBackup<30*864e5?'Ultimo backup: '+new Date(DB.lastBackup).toLocaleDateString('it-IT'):'⚠ Backup non aggiornato: esporta un backup (consigliato ogni 30 giorni).');
+try{navigator.storage.persisted().then(p=>$('ps').textContent=p?'Memoria protetta dal sistema: sì':'Memoria protetta dal sistema: no (il browser potrebbe svuotarla se serve spazio)')}catch(e){}}
 $('aq').oninput=arch;
-$('al').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=+b.dataset.i,a=ld();if(b.dataset.a=='r'){const r=a.find(x=>x.id===id);if(r){load(r);$('exn').textContent='Richiamato: '+r.date+' '+r.time;tab('D')}}else if(b.dataset.a=='p'){const r=a.find(x=>x.id===id);if(r)outPdf(r)}else if(confirm('Eliminare questo salvataggio?')){sv(a.filter(x=>x.id!==id));arch()}};
-$('aEx').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(ld())],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='archivio-chiller.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('al').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.i,a=b.dataset.a,r=DB.readings.find(x=>x.id===id),c=DB.clients.find(x=>x.id===id);
+if(a=='r'&&r){load(r);{const k=DB.clients.find(x=>x.id===r.cid);if(k)setCtx({cid:k.id,name:k.name,addr:k.addr,mod:r.mod,ser:r.ser,stamp:{date:r.date,time:r.time}})}$('exn').textContent='Richiamato: '+r.date+' '+r.time;tab('D')}
+else if(a=='p'&&r){const k=DB.clients.find(x=>x.id===r.cid)||{};outPdf(Object.assign({},r,{cli:k.name,addr:k.addr}))}
+else if(a=='d'&&r&&confirm('Eliminare questa lettura?')){DB.readings=DB.readings.filter(x=>x.id!==id);store();arch()}
+else if(a=='e'&&c){const n=prompt('Nome cliente',c.name);if(n){c.name=n.trim();const ad=prompt('Indirizzo',c.addr);if(ad!==null)c.addr=ad.trim();store();arch()}}
+else if(a=='x'&&c&&confirm('Eliminare il cliente e tutte le sue letture?')){DB.clients=DB.clients.filter(x=>x.id!==id);DB.readings=DB.readings.filter(x=>x.cid!==id);store();arch()}};
+async function sendFile(b,nm){const f=new File([b],nm,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});return true}catch(e){if(e.name==='AbortError')return false}}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);return true}
+async function doBackup(){if(await sendFile(new Blob([JSON.stringify(DB)],{type:'application/json'}),'dck-backup-'+new Date().toISOString().slice(0,10)+'.json')){DB.lastBackup=Date.now();DB.dirty=false;store(1);arch();bkChk()}}
+$('aEx').onclick=doBackup;
+const BKH=20;
+function bkChk(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate(),BKH,0,0);if(n<m)m.setDate(m.getDate()-1);const need=DB.readings.length&&DB.dirty&&(DB.lastBackup||0)<m.getTime();document.querySelectorAll('.bn').forEach(e=>e.innerHTML=need?`<div class="f l1"><b>Backup di fine giornata</b><span>Ci sono dati non ancora inclusi in un backup.</span><div class="row"><button class="bb">Esporta ora</button></div></div>`:'')}
+document.addEventListener('click',e=>{if(e.target.closest('.bb'))doBackup()});document.addEventListener('visibilitychange',bkChk);setInterval(bkChk,60000);
+const HV={'':'h',dx:'x',cm:'c',kn:'k'};
+const seasonal=()=>{const m=new Date().getMonth();return m>=9||m<=2?'h':'c'};
+function resetDx(){setCtx(null);F.forEach(f=>$(f[0]).value='');$('note').value='';$('exn').textContent='';$('sp').style.display='none';setM(seasonal());tab('D')}
+let cur='h';
+function showV(){const k=HV[location.hash.slice(1)]||'h';if(k=='x'&&cur!='x')resetDx();cur=k;['h','x','c','k'].forEach(i=>$('V'+i).classList.toggle('on',i==k));document.body.classList.toggle('home',k=='h');window.scrollTo(0,0);bkChk()}
+addEventListener('hashchange',showV);document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>location.hash=b.dataset.v);document.querySelectorAll('.hm').forEach(b=>b.onclick=()=>location.hash='');
 $('aImB').onclick=()=>$('aIm').click();
-$('aIm').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const n=JSON.parse(t),a=ld(),ids=new Set(a.map(x=>x.id));n.forEach(x=>{if(x&&x.id&&!ids.has(x.id))a.push(x)});sv(a);arch()}catch(er){alert('File non valido')}})};
+$('aIm').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const n=JSON.parse(t),ri=new Set(DB.readings.map(x=>x.id));let k=0;
+if(Array.isArray(n))n.forEach(o=>{if(!ri.has(String(o.id))){addR(DB,o);k++}});
+else{const cm={};(n.clients||[]).forEach(c=>{const x=DB.clients.find(y=>y.id===c.id||y.name.toLowerCase()===c.name.toLowerCase());if(x)cm[c.id]=x.id;else{DB.clients.push(c);cm[c.id]=c.id}});(n.readings||[]).forEach(o=>{if(!ri.has(String(o.id))){o.id=String(o.id);o.cid=cm[o.cid]||o.cid;DB.readings.push(o);k++}})}
+store();arch();alert('Importate '+k+' letture')}catch(er){alert('File non valido')}})};
+const wrap=t=>{const o=[];String(t||'').split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{if((l+' '+w).length>88){o.push(l);l=w}else l=l?l+' '+w:w});o.push(l)});return o};
 const enc=t=>String(t).replace(/’/g,"'").replace(/[—·]/g,'-').replace(/Δ/g,'Delta').replace(/[^\x00-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
 function pdfBytes(r){
-const fd=r.date?r.date.split('-').reverse().join('/'):'—',L=[[1,'Rilevazione chiller Daikin'],[1,'Data e ora: '+fd+' '+(r.time||'')],[1,'Cliente: '+(r.cli||'—')],[1,'Modello: '+(r.mod||'—')],[1,'Matricola: '+(r.ser||'—')],[0,'Indirizzo: '+(r.addr||'—')],[0,'Refrigerante: '+r.rf],[0,'Modalità: '+(r.mode=='h'?'Riscaldamento':'Raffreddamento')],[0,'']].concat(F.map(f=>[0,f[1]+': '+(((r.d||{})[f[0]])||'—')]));
+const fd=r.date?r.date.split('-').reverse().join('/'):'—',L=[[1,'Rilevazione chiller Daikin'],[1,'Data e ora: '+fd+' '+(r.time||'')],[1,'Cliente: '+(r.cli||'—')],[1,'Modello: '+(r.mod||'—')],[1,'Matricola: '+(r.ser||'—')],[0,'Indirizzo: '+(r.addr||'—')],[0,'Refrigerante: '+r.rf],[0,'Modalità: '+(r.mode=='h'?'Riscaldamento':'Raffreddamento')],[0,'']].concat(F.map(f=>[0,f[1]+': '+(((r.d||{})[f[0]])||'—')])).concat(EL(r)).concat([[0,''],[1,'Note:']],wrap(r.note||'—').map(x=>[0,x]));
 const P=[];for(let i=0;i<L.length;i+=44)P.push(L.slice(i,i+44));
 let o='%PDF-1.4\n',off=[];const put=(n,b)=>{off[n]=o.length;o+=n+' 0 obj\n'+b+'\nendobj\n'};const N=4+2*P.length;
 put(1,'<</Type/Catalog/Pages 2 0 R>>');
@@ -135,11 +187,11 @@ put(5+2*i,'<</Type/Page/Parent 2 0 R/MediaBox [0 0 595 842]/Resources<</Font<</F
 put(6+2*i,'<</Length '+c.length+'>>\nstream\n'+c+'\nendstream')});
 const x=o.length;o+='xref\n0 '+(N+1)+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(N+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF';
 return Uint8Array.from(o,ch=>ch.charCodeAt(0))}
-async function outPdf(r){const nm='intervento-'+((r.ser||'chiller')+'-'+(r.date||'')).replace(/[^\w-]+/g,'_')+'.pdf',b=new Blob([pdfBytes(r)],{type:'application/pdf'}),f=new File([b],nm,{type:'application/pdf'});
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});return}catch(e){if(e.name==='AbortError')return}}
-const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-$('sPdf').onclick=()=>outPdf(mkRec());
-try{const s=JSON.parse(localStorage.getItem('dc2'));if(s){$('ref').value=s.rf;F.forEach((f,i)=>$(f[0]).value=s.d[i]||'');mode=s.mode}}catch(e){}
-setM(mode);
+async function outPdf(r){sendFile(new Blob([pdfBytes(r)],{type:'application/pdf'}),'intervento-'+((r.ser||'chiller')+'-'+(r.date||'')).replace(/[^\w-]+/g,'_')+'.pdf')}
+function curRec(){const n=new Date(),p=x=>String(x).padStart(2,'0'),d=Object.fromEntries(F.map(f=>[f[0],$(f[0]).value])),st=ctx.changed?{date:n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate()),time:p(n.getHours())+':'+p(n.getMinutes())}:ctx.stamp,rf=$('ref').value;return{date:st.date,time:st.time,cli:ctx.name,addr:ctx.addr,mod:ctx.mod,ser:ctx.ser,rf,mode,d,note:$('note').value,est:liqEst(d,mode,rf)}}
+$('pb').onclick=()=>{if(ctx)outPdf(curRec())};
+$('Vx').addEventListener('input',e=>{if(ctx&&e.target.closest('#fm,#note'))ctx.changed=true});$('ref').addEventListener('change',()=>{if(ctx)ctx.changed=true});
+mode=seasonal();
+setM(mode);showV();bkChk();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
